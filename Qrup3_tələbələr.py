@@ -64,3 +64,40 @@ for index, telebe in top5.iterrows():
 
 korrelyasiya = df["layihe"].corr(df["imtahan"])
 print("Korrelyasiya:", korrelyasiya)
+fig, ax = plt.subplots(figsize=(6, 3.6))
+saylar = df["herf"].value_counts().sort_index()
+ax.bar(saylar.index, saylar.values, color="#6D3FD6")
+ax.set_title("Tələbələrin hərf qiymətləri üzrə paylanması")
+ax.set_xlabel("Qiymət (Hərf)")
+ax.set_ylabel("Tələbə sayı")
+fig.tight_layout()
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("qrup3_telebeler.csv").drop_duplicates()
+df["qrup"] = df["qrup"].str.strip().str.replace(r"\s+", " ", regex=True).str.capitalize()
+df = df.dropna(subset=["imtahan"])
+df = df[(df["quiz"].between(0, 20)) & (df["davamiyyet"].between(0, 10)) & 
+        (df["layihe"].between(0, 20)) & (df["imtahan"].between(0, 50))]
+fig, ax = plt.subplots(figsize=(6, 3.6))
+ax.scatter(df["layihe"], df["imtahan"], alpha=0.7, color="#2E86C1")
+ax.set_title("Layihə balı və imtahan balı arasındakı əlaqə")
+ax.set_xlabel("Layihə balı (0–20)")
+ax.set_ylabel("İmtahan balı (0–50)")
+ax.grid(True, linestyle="--", alpha=0.5)
+fig.tight_layout()
+import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("qrup3_telebeler.csv").drop_duplicates()
+df["qrup"] = df["qrup"].str.strip().str.replace(r"\s+", " ", regex=True).str.capitalize()
+df = df.dropna(subset=["imtahan"])
+df = df[(df["quiz"].between(0, 20)) & (df["davamiyyet"].between(0, 10)) & 
+        (df["layihe"].between(0, 20)) & (df["imtahan"].between(0, 50))]
+df["yekun"] = df["quiz"] + df["davamiyyet"] + df["layihe"] + df["imtahan"]
+fig, ax = plt.subplots(figsize=(6, 3.6))
+df.boxplot(column="yekun", by="qrup", ax=ax)
+ax.set_title("Qruplar üzrə yekun balların müqayisəsi")
+fig.suptitle("")
+ax.set_xlabel("Qrup")
+ax.set_ylabel("Yekun bal (0–100)")
+fig.tight_layout()
+plt.show()
