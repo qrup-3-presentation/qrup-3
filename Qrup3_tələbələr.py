@@ -22,10 +22,22 @@ hedd = {
     "imtahan": (0, 50),
 }
 df = df.drop_duplicates()
+print("Əvvəl:", df.loc[df["ad"] == "Tural 2", "quiz"].values,
+      df.loc[df["ad"] == "Cavid", "davamiyyet"].values)
+
+df.loc[(df["ad"] == "Tural 2") & (df["quiz"] == -3), "quiz"] = 3
+df.loc[(df["ad"] == "Cavid") & (df["davamiyyet"] == 40), "davamiyyet"] = 4
+
+print("Sonra:", df.loc[df["ad"] == "Tural 2", "quiz"].values,
+      df.loc[df["ad"] == "Cavid", "davamiyyet"].values)
+
 for col, (min_v, max_v) in hedd.items():
     kenar = df[(df[col] < min_v) | (df[col] > max_v)]
     print(f"\n{col} üçün həddən kənar sətir:")
-    print(kenar[["ad", "qrup", col]] if not kenar.empty else "  Yoxdur!")
+    if kenar.empty:
+        print("  yoxdur!")
+    else:    
+        print(kenar[["ad", "qrup", col]] if not kenar.empty else "  Yoxdur!")
      df["yekun"] = df["quiz"] + df["davamiyyet"] + df["layihe"] + df["imtahan"]
 
 print(df[["ad", "qrup", "yekun"]])
